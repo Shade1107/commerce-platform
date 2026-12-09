@@ -25,3 +25,7 @@ Thumbs.db
 .vs/
 *.log
 appsettings.Development.json
+
+# Ai Agents
+.agents
+AGENTS.md

@@ -1,51 +1,69 @@
-# Commerce Platform
+# Commerce and Inventory Management System
 
-A commerce platform for small retail businesses. It has a customer storefront and an admin dashboard.
+An internal Commerce and Inventory Management System for a single business. The initial MVP is intended for the business owner and authorized staff; it does not include a customer-facing storefront.
 
-> **Status: MVP in development**
->
-> The React frontend is a working prototype. It uses mock data.
-> The ASP.NET Core backend is not started.
-> This project is not ready for production.
+The repository currently contains an existing React frontend prototype and an ASP.NET Core Web API baseline. The frontend still includes prototype storefront routes and admin screens from the earlier direction, but these are mock-data implementations and have not been changed as part of this roadmap preparation.
 
-## Overview
+## Objectives
 
-Commerce Platform explores the core workflows of a small online shop.
+- Finalize the business requirements and operational workflows.
+- Design a reliable database model for commerce, inventory, orders, and related business rules.
+- Build ASP.NET Core Web APIs and the internal admin dashboard progressively by module.
+- Keep the backend reusable for a future customer-facing storefront.
 
-- **Customer storefront:** Customers browse products, view details, fill a cart, and place an order. Guest checkout is used. No account is needed.
-- **Admin dashboard:** Staff manage products, categories, inventory, orders, and customers.
+## Current development status
 
-## Current state
+This repository is being prepared for the revised roadmap.
 
-The frontend runs on mock data. No backend is connected yet.
+Implemented or currently present:
 
-**Storefront**
-- Home page with featured products and categories
-- Product list with search, category filter, and sorting
-- Product details with variants
-- Cart with quantity updates and item removal (saved in the browser)
-- Guest checkout with phone number and delivery address
-- Order confirmation page
+- React, TypeScript, and Vite frontend structure with mock-data prototype screens.
+- Existing frontend prototype routes for admin and storefront experiences, preserved for future refinement.
+- ASP.NET Core Web API project targeting .NET 10.
+- Existing health-check API endpoint and baseline OpenAPI setup.
+- Local project configuration and dependency manifests.
 
-**Admin dashboard (`/admin`)**
-- Dashboard with sales and order statistics
-- Product, category, inventory, order, and customer pages
+Not yet implemented:
 
-Admin changes are kept in memory. They reset when the page reloads.
-
-The admin area has no login. This is intentional. Authentication and authorization will come with the ASP.NET Core API.
+- Finalized business requirements and database design.
+- PostgreSQL integration, Entity Framework Core entities, or migrations.
+- Commerce and inventory API modules.
+- Authentication and authorization.
+- A connected internal admin dashboard.
+- A customer-facing storefront as part of the MVP.
 
 ## Technology stack
 
-| Layer | Technology | Status |
+| Layer | Technology | Current status |
 |---|---|---|
-| Frontend | React, TypeScript, Vite | Current |
-| Styling | Tailwind CSS | Current |
-| Routing | React Router | Current |
-| Backend | C# / ASP.NET Core Web API | Planned |
+| Backend | ASP.NET Core Web API (.NET 10) | Baseline project and health endpoint present |
+| Frontend | React + TypeScript + Vite | Existing prototype preserved |
 | Database | PostgreSQL | Planned |
 | ORM | Entity Framework Core | Planned |
-| Version control | Git / GitHub | Current |
+| Frontend routing and styling | React Router and Tailwind CSS | Present in the existing frontend |
+
+## Development roadmap
+
+### Phase 1: Database Design
+
+- Finalize business requirements.
+- Design database tables, relationships, constraints, and business rules.
+- Document the ER diagram and important calculations.
+
+### Phase 2: Backend APIs and Admin Dashboard
+
+- Develop ASP.NET Core Web APIs.
+- Develop the React internal admin dashboard alongside the corresponding backend modules.
+- Integrate and test each module progressively.
+
+This is the current MVP direction. The existing frontend is the starting point for the future admin dashboard, but it is not yet connected to the backend.
+
+### Phase 3: Customer-facing Storefront
+
+- Develop the public storefront as a future extension.
+- Reuse the existing backend where appropriate.
+
+This phase is not part of the current MVP. No separate storefront project is planned at this stage.
 
 ## Project structure
 
@@ -53,34 +71,35 @@ The admin area has no login. This is intentional. Authentication and authorizati
 commerce-platform/
 ├── backend/
 │   └── Commerce.Api/
+│       ├── Controllers/       Existing API controllers
+│       ├── Properties/        Local launch settings
+│       ├── Program.cs         API application startup
+│       └── *.csproj           .NET 10 project configuration
 ├── frontend/
+│   ├── public/                Static frontend assets
 │   └── src/
-│       ├── components/   Reusable UI parts
-│       ├── context/      Cart state
-│       ├── data/         Mock data
-│       ├── layouts/      Storefront and admin layouts
-│       ├── lib/          Helpers and formatters
-│       ├── pages/        Storefront and admin pages
-│       └── types/        Shared TypeScript types
+│       ├── components/        Reusable UI components
+│       ├── context/           Client-side state
+│       ├── data/              Existing mock data
+│       ├── layouts/           Existing admin and storefront layouts
+│       ├── lib/               Frontend helpers
+│       ├── pages/              Existing prototype pages
+│       └── types/             TypeScript types
 ├── docs/
+│   ├── requirements/          Business requirements documentation
+│   ├── database/              Database design documentation
+│   └── architecture/          Architecture and technical decisions
 ├── .gitignore
 └── README.md
 ```
 
-- `backend/` holds the ASP.NET Core API. Work has not started.
-- `frontend/` holds the React application.
-- `docs/` holds requirements and technical notes.
+The `backend/` and `frontend/` implementations remain in their existing locations. The documentation directories are prepared for the work in the roadmap and are intentionally empty until their contents are defined.
 
-## Design decisions
+## Running the existing projects
 
-- **Guest checkout.** The MVP needs no customer accounts.
-- **Mock data behind a clear seam.** Pages read data from `src/data/`. To connect the API, replace these imports with API calls.
-- **Separate layouts.** The storefront and the admin dashboard have their own layouts.
-- **Few dependencies.** The frontend uses React, React Router, and Tailwind CSS only.
+### Frontend
 
-## Getting started (frontend)
-
-You need Node.js 20 or later.
+Node.js 20 or later is required.
 
 ```bash
 cd frontend
@@ -88,7 +107,7 @@ npm install
 npm run dev
 ```
 
-Open the URL that Vite prints in the terminal. The storefront is at `/`. The admin demo is at `/admin`.
+The frontend currently runs independently with mock data. Its existing prototype routes include `/` for the storefront prototype and `/admin` for the admin prototype; neither is connected to the API yet.
 
 To create a production build:
 
@@ -96,31 +115,17 @@ To create a production build:
 npm run build
 ```
 
-## Roadmap
+### Backend
 
-- [x] Repository and project structure
-- [x] Frontend prototype: storefront and admin dashboard (mock data)
-- [ ] Database design and entity modeling
-- [ ] Core API with ASP.NET Core and Entity Framework Core
-- [ ] Connect the frontend to the API
-- [ ] Authentication and authorization
-- [ ] Testing
-- [ ] Deployment and documentation
+The API project can be run with the .NET 10 SDK:
 
-## Development goals
+```bash
+cd backend/Commerce.Api
+dotnet run
+```
 
-- Apply object-oriented principles in C#.
-- Build RESTful APIs with ASP.NET Core.
-- Model relationships and run migrations with Entity Framework Core.
-- Keep a maintainable React and TypeScript frontend.
-- Document technical decisions as the project grows.
+The existing health endpoint is available at `/api/health` when the API is running.
 
-## Project Purpose
+## Scope notes
 
-This project is developed as a public GitHub portfolio project to showcase my development work while sharpening my C# and ASP.NET Core skills through practical full-stack development.
-
-It also serves as an opportunity to explore React, TypeScript, database design, RESTful API development, and real-world retail workflows.
-
-## Contributions
-
-This is an independent portfolio project. The code and documentation may change as the MVP grows.
+This is a single-business internal system, not a completed e-commerce platform. Database integration, authentication, business modules, and the public storefront will be addressed only as they are reached in the roadmap.

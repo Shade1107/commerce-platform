@@ -109,7 +109,7 @@ Before creating migrations:
 7. Review the generated migration before applying it.
 8. Verify the resulting database schema.
 
-Never apply destructive schema changes without explicit approval. NEVER !!!
+Never apply destructive schema changes without explicit approval.
 
 ## Communication
 
@@ -117,7 +117,7 @@ Never apply destructive schema changes without explicit approval. NEVER !!!
 - Challenge questionable assumptions constructively.
 - Do not agree with a design merely because it was suggested.
 - Explain trade-offs when multiple approaches are reasonable.
-- Prefer minimal, focused changes over unnecessary over refactoring.
+- Prefer minimal, focused changes over unnecessary refactoring.
 - Do not conceal unresolved issues or claim that untested functionality works.
 
 ## Scope Control
@@ -128,4 +128,5 @@ Do not introduce the following into the MVP without approval:
 - A public customer-facing storefront.
 - A full accounting system.
 - Complex courier remittance reconciliation.
+- Multi-package delivery support.
 - Features that are only hypothetical and have no current business requirement.
